@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Утро с любимой</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            min-height: 100vh;
+            background: url('https://www.meme-arsenal.com/memes/29892a34f8dda68d56a176fe20f08a4a.jpg') no-repeat center center/cover;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            padding: 20px;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 600px;
+            text-align: center;
+        }
+        
+        .message-box {
+            background: rgba(255, 250, 240, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            border: 2px solid rgba(255,255,255,0.5);
+        }
+        
+        .message {
+            font-size: 1.3rem;
+            line-height: 1.6;
+            color: #333;
+            margin-bottom: 15px;
+        }
+        
+        .note {
+            font-style: italic;
+            color: #666;
+            font-size: 1.1rem;
+            margin-top: 15px;
+        }
+        
+        .button {
+            background: rgba(255, 250, 240, 0.95);
+            border: 2px solid rgba(255,255,255,0.7);
+            border-radius: 15px;
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            color: #5a4b81;
+        }
+        
+        .button:hover {
+            background: white;
+            transform: scale(1.05);
+        }
+        
+        .heart {
+            font-size: 1.5rem;
+            margin: 10px 0;
+        }
+        
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Сцена 1 -->
+        <div class="message-box" id="scene1">
+            <div class="message">
+                Доброе утро, моя любимая девочка. Готова начать сегодняшний день?
+            </div>
+            <div class="note">
+                Последний день перед тем, как ты заслуженно отдохнёшь, котёнок
+            </div>
+        </div>
+        
+        <!-- Сцена 2 -->
+        <div class="message-box hidden" id="scene2">
+            <div class="note">
+                И сможешь наконец в своё удовольствие делать абсолютно всё, что только пожелаешь
+            </div>
+            <div class="heart">❤️</div>
+            <div class="message">
+                Я буду рядом и с удовольствием буду тебя ждать
+            </div>
+        </div>
+        
+        <!-- Сцена 3 -->
+        <div class="message-box hidden" id="scene3">
+            <div class="note">
+                Я тебя люблю. Удачи, моё счастье, пусть твой день пройдет прекрасно, люблю и целую тебя.
+            </div>
+        </div>
+        
+        <!-- Сцена 4 -->
+        <div class="message-box hidden" id="scene4">
+            <div class="note">
+                Конец истории... Счастливого отдыха! ❤️
+            </div>
+        </div>
+        
+        <button class="button" onclick="nextScene()" id="continueBtn">Продолжить</button>
+    </div>
+
+    <script>
+        let currentScene = 1;
+        
+        function nextScene() {
+            // Скрываем текущую сцену
+            document.getElementById('scene' + currentScene).classList.add('hidden');
+            
+            currentScene++;
+            
+            if (currentScene <= 4) {
+                // Показываем следующую сцену
+                document.getElementById('scene' + currentScene).classList.remove('hidden');
+                
+                // Если последняя сцена
+                if (currentScene === 4) {
+                    setTimeout(() => {
+                        document.getElementById('continueBtn').style.display = 'none';
+                        document.getElementById('scene4').innerHTML = '<div class="note">История завершена! Можете закрыть вкладку.</div>';
+                    }, 3000);
+                }
+            }
+        }
+    </script>
+</body>
+</html>
